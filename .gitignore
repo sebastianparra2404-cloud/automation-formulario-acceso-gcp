@@ -1,6 +1,3 @@
-# Configuración local con la URL real del Web App (no subir al repo)
-config.js
-
 # Sistema operativo
 .DS_Store
 Thumbs.db
