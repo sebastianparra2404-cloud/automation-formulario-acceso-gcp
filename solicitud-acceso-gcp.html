@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Solicitud de acceso</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main>
+      <header class="brand" aria-label="Siesa">
+        <img
+          class="brand__logo"
+          src="assets/siesa-logo.png"
+          width="240"
+          height="64"
+          alt="Siesa"
+        />
+      </header>
+      <h1>Solicitud de acceso</h1>
+      <p class="lead">Juntos, más simple</p>
+
+      <div class="card">
+        <form id="registro" novalidate>
+          <label for="cliente">Cliente *</label>
+          <input id="cliente" name="cliente" type="text" autocomplete="off" required />
+
+          <label for="compania">Compañía *</label>
+          <input id="compania" name="compania" type="text" autocomplete="organization" required />
+
+          <label for="usuario">Usuario *</label>
+          <input id="usuario" name="usuario" type="text" autocomplete="username" required />
+
+          <label for="email">Email *</label>
+          <input id="email" name="email" type="email" autocomplete="email" required />
+
+          <label for="roles">Roles *</label>
+          <select id="roles" name="roles" required>
+            <option value="" disabled selected>Seleccione…</option>
+            <option value="Viewer, create queries, process">Viewer, create queries, process</option>
+            <option value="Viewer, create queries">Viewer, create queries</option>
+            <option value="Viewer Bigquery">Viewer Bigquery</option>
+            <option value="Full Access (no admin) in Project">Full Access (no admin) in Project</option>
+          </select>
+
+          <label for="perfil_datos_sensibles">Perfil data sensible *</label>
+          <select id="perfil_datos_sensibles" name="perfil_datos_sensibles" required>
+            <option value="" disabled selected>Seleccione…</option>
+            <option value="Si">Si</option>
+            <option value="No">No</option>
+          </select>
+
+          <label for="area_interna">Área interna *</label>
+          <input id="area_interna" name="area_interna" type="text" autocomplete="off" required />
+
+          <label for="descripcion">Descripción *</label>
+          <textarea id="descripcion" name="descripcion" rows="5" required></textarea>
+
+          <button type="submit">Enviar</button>
+          <p id="status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <footer>
+        Configura <code>config.js</code> con la URL de Apps Script (<code>Code.gs</code>).
+      </footer>
+    </main>
+
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
